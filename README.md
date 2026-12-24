@@ -24,7 +24,7 @@ breakfast p3s
 m evolution
 ```
 
-*(Note: Initialize `packages/apps/PhhIms` submodules via `git -C packages/apps/PhhIms submodule update --init --recursive` after syncing. Until [`Evolution-X/frameworks_base#130`](https://github.com/Evolution-X/frameworks_base/pull/130) and [`Evolution-X/frameworks_opt_telephony#3`](https://github.com/Evolution-X/frameworks_opt_telephony/pull/3) are merged upstream, see [`akshaynexus/evolutionx-p3s`](https://github.com/akshaynexus/evolutionx-p3s) for those two pending ROM patches.)*
+*(Note: Initialize `packages/apps/PhhIms` submodules via `git -C packages/apps/PhhIms submodule update --init --recursive` after syncing. Until [`Evolution-X/frameworks_opt_telephony#3`](https://github.com/Evolution-X/frameworks_opt_telephony/pull/3) is merged upstream, see [`akshaynexus/evolutionx-p3s`](https://github.com/akshaynexus/evolutionx-p3s) for that remaining pending ROM patch.)*
 
 ## Credits
 
