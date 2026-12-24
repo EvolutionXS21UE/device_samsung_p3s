@@ -12,21 +12,24 @@ $(call inherit-product, vendor/samsung/p3s/p3s-vendor.mk)
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
-# Audio
-# TODO(p3s): replace configs/audio/mixer_paths.xml with the one from stock
-# G998B /vendor/etc/mixer_paths.xml (Ultra has different amps/mics).
+# Audio (stock G998BXXSJHZC2)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml
+    $(LOCAL_PATH)/configs/audio/audio_board_info.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_board_info.xml \
+    $(LOCAL_PATH)/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
+    $(LOCAL_PATH)/configs/audio/mixer_gains.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_gains.xml
 
-# Camera - ID=50 is the 10x telephoto, ID=52 is the 3x telephoto
-$(call soong_config_set,samsungCameraVars,extra_ids,50,52)
+# Camera - ID=50 is the 3x telephoto, ID=52 is the 10x periscope telephoto.
+# Assign to a Make variable first so the comma isn't parsed as a $(call ...) separator.
+P3S_CAMERA_EXTRA_IDS := 50,52
+$(call soong_config_set,samsungCameraVars,extra_ids,$(P3S_CAMERA_EXTRA_IDS))
 
 # Display
-# TODO(p3s): display_id below is the S21 (o1s) panel. Get the real id for the
-# Ultra panel (s6e3had) from `dumpsys display | grep uniqueId` on the phone,
-# and build displayconfig.xml from the stock /vendor/etc/displayconfig/ file.
+# Stock p3s firmware ships no displayconfig at all, so there is no panel ID to
+# copy. Use the "default" fallback name, which DisplayDeviceConfig applies to
+# any display regardless of its physical ID.
+# TODO(p3s): retune the brightness map for the s6e3had panel (peak nits).
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4633128672291735937.xml
+    $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/default.xml
 
 # Recovery/vendor_boot firmware
 # y792 = touchscreen, w9020 = S Pen digitizer, vl53l5 = laser AF
@@ -46,8 +49,7 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/p3s/proprietary/vendor/firmware/p3_00_generic_xtalk_shape.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/p3_00_generic_xtalk_shape.bin \
     vendor/samsung/p3s/proprietary/vendor/firmware/p3_00_generic_xtalk_shape.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/vendor/firmware/p3_00_generic_xtalk_shape.bin
 
-# Sensors
-# TODO(p3s): take hals.conf from stock G998B /vendor/etc/sensors/hals.conf
+# Sensors (stock G998BXXSJHZC2)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
 
