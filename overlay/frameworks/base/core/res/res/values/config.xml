@@ -19,9 +19,6 @@
 
 <!-- These resources are around just to allow their values to be customized
      for different hardware and product builds.  Do not translate. -->
-<!-- TODO(p3s): brightness arrays below are tuned for the S21 (o1s) panel.
-     Re-tune for the Ultra panel; old p3s values are in
-     Exynos2100-common/android_device_samsung_p3s (lineage-21). -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Array of light sensor lux values to define our levels for auto backlight brightness support.
          The N entries of this array define N + 1 control points as follows:
@@ -70,6 +67,7 @@
         <item>10000</item>
         <item>20000</item>
         <item>40000</item>
+        <item>999999</item>
     </integer-array>
 
     <!-- Array of desired screen brightness in nits corresponding to the lux values
@@ -101,16 +99,17 @@
         <item>220</item>
         <item>450</item>
         <item>450</item>
-        <item>545</item>
-        <item>590</item>
-        <item>635</item>
-        <item>680</item>
-        <item>725</item>
-        <item>770</item>
-        <item>815</item>
-        <item>860</item>
-        <item>900</item>
-        <item>900</item>
+        <item>557</item>
+        <item>612</item>
+        <item>668</item>
+        <item>724</item>
+        <item>780</item>
+        <item>836</item>
+        <item>892</item>
+        <item>948</item>
+        <item>1000</item>
+        <item>1000</item>
+        <item>1000</item>
     </integer-array>
 
     <!-- Flag indicating whether the we should enable the automatic brightness in Settings.
