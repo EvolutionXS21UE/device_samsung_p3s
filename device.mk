@@ -18,8 +18,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
     $(LOCAL_PATH)/configs/audio/mixer_gains.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_gains.xml
 
-# Camera - ID=50 is the 10x telephoto, ID=52 is the 3x telephoto
-$(call soong_config_set,samsungCameraVars,extra_ids,50,52)
+# Camera - ID=50 is the 3x telephoto, ID=52 is the 10x periscope telephoto.
+# Assign to a Make variable first so the comma isn't parsed as a $(call ...) separator.
+P3S_CAMERA_EXTRA_IDS := 50,52
+$(call soong_config_set,samsungCameraVars,extra_ids,$(P3S_CAMERA_EXTRA_IDS))
 
 # Display
 # Stock p3s firmware ships no displayconfig at all, so there is no panel ID to
