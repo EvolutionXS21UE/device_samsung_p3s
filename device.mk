@@ -22,11 +22,12 @@ PRODUCT_COPY_FILES += \
 $(call soong_config_set,samsungCameraVars,extra_ids,50,52)
 
 # Display
-# TODO(p3s): display_id below is the S21 (o1s) panel. Get the real id for the
-# Ultra panel (s6e3had) from `dumpsys display | grep uniqueId` on the phone,
-# and build displayconfig.xml from the stock /vendor/etc/displayconfig/ file.
+# Stock p3s firmware ships no displayconfig at all, so there is no panel ID to
+# copy. Use the "default" fallback name, which DisplayDeviceConfig applies to
+# any display regardless of its physical ID.
+# TODO(p3s): retune the brightness map for the s6e3had panel (peak nits).
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4633128672291735937.xml
+    $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/default.xml
 
 # Recovery/vendor_boot firmware
 # y792 = touchscreen, w9020 = S Pen digitizer, vl53l5 = laser AF
