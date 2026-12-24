@@ -12,11 +12,10 @@ $(call inherit-product, vendor/samsung/p3s/p3s-vendor.mk)
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
-# Audio
-# TODO(p3s): replace configs/audio/mixer_paths.xml with the one from stock
-# G998B /vendor/etc/mixer_paths.xml (Ultra has different amps/mics).
+# Audio (stock G998BXXSJHZC2)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml
+    $(LOCAL_PATH)/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
+    $(LOCAL_PATH)/configs/audio/mixer_gains.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_gains.xml
 
 # Camera - ID=50 is the 10x telephoto, ID=52 is the 3x telephoto
 $(call soong_config_set,samsungCameraVars,extra_ids,50,52)
