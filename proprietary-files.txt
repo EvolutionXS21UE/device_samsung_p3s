@@ -1,6 +1,5 @@
-# Proprietary files - from Samsung package version G998BXXXXXXXX, unless pinned
-# TODO(p3s): this list started as a copy of o1s. Check every path exists in
-# the stock G998B vendor image before running extract-files.py.
+
+# Proprietary files - from Samsung package version G998BXXSJHZC2, unless pinned
 
 # Audio
 vendor/etc/dolby/dax-default.xml
@@ -19,7 +18,6 @@ vendor/lib/lib_SamsungRec_08020.so
 vendor/lib/lib_SoundBooster_ver1050.so
 vendor/lib/lib_lvacfs.so
 vendor/lib/libaudioproxy2.so
-vendor/lib/librecordalive.so
 vendor/lib/spatializer-aidl-V1-cpp.so
 vendor/lib64/hw/vendor.samsung_slsi.hardware.ExynosA2DPOffload@3.0-impl.so
 vendor/lib64/soundfx/libaudiosaplus_sec.so
@@ -33,6 +31,7 @@ vendor/lib64/spatializer-aidl-V1-cpp.so
 # Audio firmware
 vendor/firmware/APBargeIn_AUDIO_SLSI.bin
 vendor/firmware/APDV_AUDIO_SLSI.bin
+vendor/firmware/APVD_AUDIO_SLSI.bin
 vendor/firmware/AP_AUDIO_SLSI.bin
 vendor/firmware/SoundBoosterParam.bin
 vendor/firmware/a2dpcom.bin
@@ -54,7 +53,14 @@ vendor/firmware/sb_music.bin
 vendor/firmware/sb_others.bin
 vendor/firmware/txse1.bin
 vendor/firmware/txse2.bin
+vendor/firmware/txse4.bin
 vendor/firmware/vts.bin
+
+# Vibration firmware
+vendor/firmware/cs40l20.bin
+vendor/firmware/cs40l25a.wmfw
+vendor/firmware/cs40l25a_exc.bin
+vendor/firmware/cs40l25a_f0.bin
 
 # Bluetooth firmware (Ultra uses BCM4389, o1s uses BCM4375)
 vendor/firmware/bcm4389B0_murata.hcd
@@ -72,8 +78,8 @@ vendor/lib64/libexynoscamera_ssl_plugin.so
 vendor/lib64/libexynoscamera_vpl_plugin.so
 
 # Camera dependencies
-vendor/lib64/libtriplecam_image_optical_zoom.so
-vendor/lib64/libtriplecam_video_optical_zoom.so
+vendor/lib64/libmulticam_image_optical_zoom.so
+vendor/lib64/libmulticam_video_optical_zoom.so
 vendor/lib64/libtriplecapture_interface.so
 vendor/lib64/libtriplepreview_interface.so
 vendor/lib64/libvdis_core.so
@@ -120,9 +126,6 @@ vendor/firmware/dsp_ivp_dm.bin
 vendor/firmware/dsp_ivp_dm_do.bin
 vendor/firmware/dsp_ivp_pm.bin
 vendor/firmware/dsp_ivp_pm_do.bin
-vendor/firmware/libivp.elf
-vendor/firmware/liblog.elf
-vendor/firmware/libnn.elf
 
 # DRM Firmware
 vendor/firmware/OD_V2.1.6_01_26_QVGA.nnc
@@ -176,8 +179,16 @@ vendor/lib64/libgf_in_system_lib.so
 vendor/lib64/libqfp_sensortest.so
 vendor/lib64/libsynaFpSensorTestNwd.so
 
+# S Pen (w9020, Ultra) and laser AF (VL53L5) firmware
+vendor/firmware/w9020_p3_c0.bin
+vendor/firmware/w9020_p3_c1.bin
+vendor/firmware/w9020_p3_c2.bin
+vendor/firmware/w9020_p3_c3.bin
+vendor/firmware/p3_vl53l5.bin
+vendor/firmware/p3_00_generic_xtalk_shape.bin
+
 # TSP firmware
-vendor/firmware/y792_o1.bin
+vendor/firmware/y792_p3.bin
 
 # Wi-Fi (BCM4389). TODO(p3s): check the folder (firmware/ or firmware/wifi/)
 # against the stock vendor image of the firmware you extract from.
@@ -195,3 +206,4 @@ vendor/firmware/wifi/nvram.txt_1wk_es43_c0
 vendor/firmware/wifi/nvram.txt_ES30_semco_c0
 vendor/firmware/wifi/nvram.txt_ES32_semco_c0
 vendor/firmware/wifi/nvram.txt_ES40_semco_c1
+vendor/lib/librecordalive.so
