@@ -51,6 +51,12 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libtinyalsa.so', 'libtinyalsa_exynos2100.so'),
     'vendor/lib/hw/audio.primary.exynos2100.so': blob_fixup()
         .replace_needed('libaudioroute.so', 'libaudioroute_exynos2100.so'),
+    'vendor/lib/soundfx/libsamsungSoundbooster_plus.so': blob_fixup()
+        # Keep SB_init in INITIALIZED (state=1) so AOSP EFFECT_CMD_ENABLE succeeds
+        .sig_replace('00 20 E0 66 60 66 02 20 84 F8 48 00', '00 20 E0 66 60 66 01 20 84 F8 48 00'),
+    'vendor/lib64/soundfx/libsamsungSoundbooster_plus.so': blob_fixup()
+        # Keep SB_init in INITIALIZED (state=1) so AOSP EFFECT_CMD_ENABLE succeeds
+        .sig_replace('48 00 80 52 7F 9A 00 B9 68 F2 01 39', '28 00 80 52 7F 9A 00 B9 68 F2 01 39'),
 } # fmt: skip
 
 module = ExtractUtilsModule(
