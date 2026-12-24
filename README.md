@@ -1,23 +1,39 @@
-# device_samsung_p3s (черновик)
+# Android Device Tree for Samsung Galaxy S21 Ultra 5G Exynos (`p3s`)
 
-Дерево Galaxy S21 Ultra Exynos (SM-G998B) под LineageOS 23.2 / crDroid 12 (ветка 16.0).
-Сделано из дерева S21 (o1s) от [exy2100](https://github.com/exy2100/android_device_samsung_o1s),
-отличия Ultra взяты из старого [p3s lineage-21](https://github.com/Exynos2100-common/android_device_samsung_p3s).
-Ни разу не собиралось, это стартовая точка.
+Device tree for **SM-G998B / SM-G998B/DS** (`p3s`, Exynos 2100 / `universal2100`) targeting **Evolution X 12.5 (Android 17 `cnb`)** on stock firmware base **`G998BXXSJHZC2`** (bootloader bit `J`).
 
-## Что уже поменяно под Ultra
-- имена o1s -> p3s, модель SM-G998B, плотность 560, бутанимация 1440
-- modules.load: панель s6e3had, камеры hm3/hm1/gh1 + лазерный AF, S Pen (w9020), вибра cs40l2x, UWB, датчик sx9360
-- прошивки в vendor_boot/recovery: тач y792_p3, S Pen w9020, лазер vl53l5
-- камеры: доп. ID 50 и 52 (два телевика)
-- отпечаток, кнопка питания, батарея 5000 мАч, power_profile, имя устройства
-- proprietary-files: Wi-Fi/BT BCM4389 вместо BCM4375, прошивки S Pen, лазера, вибры
+## Hardware & Status
 
-## Что осталось (grep TODO(p3s))
-1. Версия прошивки G998B в lineage_p3s.mk и proprietary-files.txt
-2. Блобы: распаковать стоковую G998B и прогнать extract-files.py, получится vendor/samsung/p3s
-3. Проверить каждый путь в proprietary-files.txt по стоковому vendor
-4. displayconfig: id панели Ultra и файл со стока
-5. mixer_paths.xml и sensors/hals.conf со стока G998B
-6. Яркость в overlay core config.xml и высота статусбара
-7. Wi-Fi BCM4389: проверить, что common-дерево и ядро грузят прошивку из нужной папки
+- **Display:** 6.8" Dynamic AMOLED 2X WQHD+ (`1440x3200`, 560 dpi, adaptive 48/60/96/120 Hz, AoD) — verified working
+- **SoC / GPU:** Exynos 2100 / Mali-G78 MP14 (Vulkan RenderEngine, Codec2 AIDL) — verified working
+- **Fingerprint:** Qualcomm QBT2608 ultrasonic UDFPS (enrollment, lockscreen, AoD, cold-reboot persistence, Direct Boot) — verified working under **Enforcing SELinux**
+- **Cameras:** All 5 physical lenses (`0` Main 1x, `1` Front, `2` Ultrawide 0.6x, `50` 3x Telephoto, `52` 10x Periscope Telephoto) + VL53L5 laser AF + OIS — all 6 camera devices verified live
+- **Audio:** AKG dual speakers (CS35L40 + ABOX + SoundBoosterPlus + Dolby Atmos) — verified working
+- **Connectivity:** Dual SIM + eSIM slot, open-source VoLTE/VoWiFi (`PhhIms` + `Iwlan` + `QNS`), Wi-Fi 6E, BT 5.2, NFC/eSE, GPS/GNSS — Wi-Fi/SIM/IMS binding verified; live VoLTE call audio, BT audio, NFC tap, GPS lock, and S Pen hover/pressure pending end-to-end testing
+- **Not supported:** UWB (`NXP SR100T` userspace HAL) and One UI-proprietary features
+
+See [`docs/HARDWARE_STATUS.md`](https://github.com/akshaynexus/evolutionx-p3s/blob/main/docs/HARDWARE_STATUS.md) for the full subsystem verification matrix.
+
+## Build Steps
+
+```bash
+repo init -u https://github.com/Evolution-X/manifest -b cnb --git-lfs
+git clone -b cnb https://github.com/EvolutionXS21UE/device_samsung_p3s.git device/samsung/p3s
+source build/envsetup.sh
+breakfast p3s
+m evolution
+```
+
+*(Note: Initialize `packages/apps/PhhIms` submodules via `git -C packages/apps/PhhIms submodule update --init --recursive` after syncing. Until [`Evolution-X/frameworks_base#130`](https://github.com/Evolution-X/frameworks_base/pull/130) and [`Evolution-X/frameworks_opt_telephony#3`](https://github.com/Evolution-X/frameworks_opt_telephony/pull/3) are merged upstream, see [`akshaynexus/evolutionx-p3s`](https://github.com/akshaynexus/evolutionx-p3s) for those two pending ROM patches.)*
+
+## Credits
+
+- **[sino-Git379](https://github.com/sino-Git379/android_device_samsung_p3s)** — Original Galaxy S21 Ultra (`p3s`) device tree
+- **[exy2100](https://github.com/exy2100)** (`universal2100-common`, `o1s`, `hardware_samsung`, `slsi_sepolicy`, `exynos`) — Exynos 2100 platform base trees and fixes
+- **[Macktherealonereally](https://github.com/exy2100/android_device_samsung_universal2100-common/pulls)** — Upstream `exy2100` PRs (NFC eSE, Wi-Fi regdomain, sepolicy, 60 fps camera/Aperture, AoD brightness, brightness ramp, SBWC disable, fingerprint CBGE retry, ChargingControl fix)
+- **[mst8981](https://github.com/exy2100/android_hardware_samsung_slsi-linaro_exynos/commit/92e2a5380c42e68f0bd9dfba613ef7c504b8afd1)** — Exynos EPIC AIDL implementation
+- **[Atakan](https://github.com/exy2100/android_device_samsung_slsi_sepolicy/commit/776eaec37c8306245d3543704159ab8f2776f6ef)** — `system_app` `sysfs_fingerprint` SELinux fix
+- **[jonte1809](https://github.com/jonte1809/lineage24-p3s)** — Android 17 / LineageOS 24.0 `p3s` forward-port fixes
+- **[FlopKernel-Series](https://github.com/FlopKernel-Series/flop_exynos2100_kernel)** — FloppyKernel `5.4.305` for Exynos 2100
+- **[krazey](https://github.com/krazey/ims)** — Open-source `PhhIms` VoLTE/VoWiFi stack
+- **LineageOS** & **Evolution X**
