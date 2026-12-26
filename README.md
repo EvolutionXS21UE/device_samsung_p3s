@@ -2,7 +2,9 @@
 
 Device tree for **SM-G998B / SM-G998B/DS** (`p3s`, Exynos 2100 / `universal2100`) targeting **Evolution X 12.5 (Android 17 `cnb`)** on stock firmware base **`G998BXXSJHZC2`** (bootloader bit `J`).
 
-## Hardware & Status
+> **SM-G998N (Korea)** has an [experimental build target](korea/README.md). It has no verified release. Do not flash the SM-G998B ZIP or firmware on it.
+
+## Hardware & Status (SM-G998B only)
 
 - **Display:** 6.8" Dynamic AMOLED 2X WQHD+ (`1440x3200`, 560 dpi, adaptive 48/60/96/120 Hz, AoD) — verified working
 - **SoC / GPU:** Exynos 2100 / Mali-G78 MP14 (Vulkan RenderEngine, Codec2 AIDL) — verified working
