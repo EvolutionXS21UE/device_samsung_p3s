@@ -26,3 +26,15 @@ include device/samsung/universal2100-common/BoardConfigCommon.mk
 
 # Inherit from the proprietary version
 include vendor/samsung/p3s/BoardConfigVendor.mk
+
+ifeq ($(TARGET_PRODUCT),lineage_p3sks)
+# Keep the Exynos 2100 base DTB. Use the matching AP overlays instead of
+# generating a DTBO image from p3s_eur_openx_* for the Korean product.
+BOARD_KERNEL_SEPARATED_DTBO := false
+BOARD_DTBO_CFG :=
+BOARD_PREBUILT_DTBOIMAGE := vendor/samsung/p3sks/dtbo.img
+TARGET_RELEASETOOLS_EXTENSIONS := vendor/samsung/p3sks
+ifeq ($(wildcard $(TARGET_RELEASETOOLS_EXTENSIONS)/releasetools.py),)
+$(error Missing Korean OTA checks. Run device/samsung/p3s/korea/prepare.py first)
+endif
+endif

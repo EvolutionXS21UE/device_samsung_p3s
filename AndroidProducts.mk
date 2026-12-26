@@ -4,4 +4,5 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_p3s.mk
+    $(LOCAL_DIR)/lineage_p3s.mk \
+    $(LOCAL_DIR)/lineage_p3sks.mk
