@@ -3,18 +3,18 @@
     "remote": "github",
     "repository": "EvolutionXS21UE/device_samsung_universal2100-common",
     "target_path": "device/samsung/universal2100-common",
-    "branch": "cnb"
+    "branch": "cnb-q2"
   },
   {
     "remote": "github",
     "repository": "EvolutionXS21UE/vendor_samsung_p3s",
     "target_path": "vendor/samsung/p3s",
-    "branch": "cnb"
+    "branch": "cnb-q2"
   },
   {
     "remote": "github",
     "repository": "EvolutionXS21UE/kernel_samsung_universal2100",
     "target_path": "kernel/samsung/universal2100",
-    "branch": "cnb"
+    "branch": "cnb-q2"
   }
 ]

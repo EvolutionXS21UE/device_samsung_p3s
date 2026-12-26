@@ -5,3 +5,7 @@
 
 PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/lineage_p3s.mk
+
+COMMON_LUNCH_CHOICES := \
+    lineage_p3s-cp4a-userdebug \
+    lineage_p3s-cp4a-user
