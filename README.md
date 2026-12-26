@@ -1,8 +1,10 @@
 # Android Device Tree for Samsung Galaxy S21 Ultra 5G Exynos (`p3s`)
 
-Device tree for **SM-G998B / SM-G998B/DS** (`p3s`, Exynos 2100 / `universal2100`) targeting **Evolution X 12.5 (Android 17 `cnb`)** on stock firmware base **`G998BXXSJHZC2`** (bootloader bit `J`).
+Device tree for **SM-G998B / SM-G998B/DS** (`p3s`, Exynos 2100 / `universal2100`) targeting **Evolution X 12.6 (Android 17 QPR2, `cnb-q2` / `cp4a`)** on stock firmware base **`G998BXXSJHZC2`** (bootloader bit `J`).
 
 ## Hardware & Status
+
+The results below are from Evolution X 12.5 (`cnb`). QPR2 still needs a full build, VINTF checks and on-device testing.
 
 - **Display:** 6.8" Dynamic AMOLED 2X WQHD+ (`1440x3200`, 560 dpi, adaptive 48/60/96/120 Hz, AoD) — verified working
 - **SoC / GPU:** Exynos 2100 / Mali-G78 MP14 (Vulkan RenderEngine, Codec2 AIDL) — verified working
@@ -14,17 +16,20 @@ Device tree for **SM-G998B / SM-G998B/DS** (`p3s`, Exynos 2100 / `universal2100`
 
 See [`docs/HARDWARE_STATUS.md`](https://github.com/akshaynexus/evolutionx-p3s/blob/main/docs/HARDWARE_STATUS.md) for the full subsystem verification matrix.
 
-## Build Steps
+## Build QPR2
+
+Use the [p3s build scripts](https://github.com/akshaynexus/evolutionx-p3s) with QPR2 support in a separate source tree. From the scripts repository, run
 
 ```bash
-repo init -u https://github.com/Evolution-X/manifest -b cnb --git-lfs
-git clone -b cnb https://github.com/EvolutionXS21UE/device_samsung_p3s.git device/samsung/p3s
-source build/envsetup.sh
-breakfast p3s
-m evolution
+export EVO_BRANCH=cnb-q2
+./scripts/sync.sh
+./scripts/apply-patches.sh
+./scripts/build.sh all
 ```
 
-*(Note: Initialize `packages/apps/PhhIms` submodules via `git -C packages/apps/PhhIms submodule update --init --recursive` after syncing. Until [`Evolution-X/frameworks_opt_telephony#3`](https://github.com/Evolution-X/frameworks_opt_telephony/pull/3) is merged upstream, see [`akshaynexus/evolutionx-p3s`](https://github.com/akshaynexus/evolutionx-p3s) for that remaining pending ROM patch.)*
+The scripts install the pinned p3s manifest, initialize the PhhIms submodules, apply the disabled physical SIM fix and select `lineage_p3s-cp4a-userdebug`. The QPR2 framework already includes the Gboard window manager fix.
+
+For manual builds, install the QPR2 local manifests before syncing. The Samsung forks track `cnb-q2`. External SLSI HALs use `lineage-24.0`, and PhhIms uses `main`. After patching, run `source build/envsetup.sh`, `lunch lineage_p3s-cp4a-userdebug` and `m evolution`.
 
 ## Credits
 
