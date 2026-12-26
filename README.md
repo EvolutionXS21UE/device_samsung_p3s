@@ -2,7 +2,9 @@
 
 Device tree for **SM-G998B / SM-G998B/DS** (`p3s`, Exynos 2100 / `universal2100`) targeting **Evolution X 12.6 (Android 17 QPR2, `cnb-q2` / `cp4a`)** on stock firmware base **`G998BXXSJHZC2`** (bootloader bit `J`).
 
-## Hardware & Status
+> **SM-G998N (Korea)** has an [experimental build target](korea/README.md). It has no verified release. Do not flash the SM-G998B ZIP or firmware on it.
+
+## Hardware & Status (SM-G998B only)
 
 The results below are from Evolution X 12.5 (`cnb`). QPR2 still needs a full build, VINTF checks and on-device testing.
 
