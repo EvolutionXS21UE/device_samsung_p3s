@@ -24,8 +24,10 @@ P3S_CAMERA_EXTRA_IDS := 50,52
 $(call soong_config_set,samsungCameraVars,extra_ids,$(P3S_CAMERA_EXTRA_IDS))
 
 # The Exynos framebuffer composer reports 0x80 | (1 << 0) for the built-in
-# panel. Android 17 only copies density overrides from displayconfig/default.xml.
+# panel. SurfaceFlinger uses port 0 for the legacy primary display when
+# identification is unavailable. Android 17 only loads density from default.xml.
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_0.xml \
     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_129.xml
 
 # Recovery/vendor_boot firmware
