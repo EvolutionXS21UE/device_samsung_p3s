@@ -123,9 +123,15 @@
         <item>176</item>
         <item>234</item>
         <item>296</item>
+        <item>339</item>
         <item>346</item>
+        <item>362</item>
+        <item>459</item>
+        <item>484</item>
         <item>500</item>
         <item>510</item>
+        <item>517</item>
+        <item>539</item>
         <item>1100</item>
     </array>
     <integer-array name="config_screenBrightnessBacklight">
@@ -138,9 +144,15 @@
         <item>59</item>
         <item>73</item>
         <item>88</item>
+        <item>97</item>
         <item>99</item>
+        <item>101</item>
+        <item>112</item>
+        <item>115</item>
         <item>116</item>
         <item>117</item>
+        <item>119</item>
+        <item>124</item>
         <item>255</item>
     </integer-array>
 
