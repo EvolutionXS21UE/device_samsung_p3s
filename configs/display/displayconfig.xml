@@ -3,7 +3,9 @@
     <name>s6e3had</name>
     <!-- Sampled from the kernel's unbound3_a3_s0_lum_tbl. The Exynos
          composer scales [0, 1] to panel steps [0, 561]. Step 255 is
-         the last normal step and step 256 starts sunlight mode. -->
+         the last normal step and step 256 starts sunlight mode. Keep
+         nearby samples on both sides of slope changes because automatic
+         brightness also constructs cubic splines from these points. -->
     <screenBrightnessMap interpolation="linear">
         <point><value>0.0</value><nits>2</nits></point>
         <point><value>0.0124777</value><nits>6</nits></point>
@@ -14,9 +16,15 @@
         <point><value>0.2281640</value><nits>176</nits></point>
         <point><value>0.2852050</value><nits>234</nits></point>
         <point><value>0.3422460</value><nits>296</nits></point>
+        <point><value>0.3796791</value><nits>339</nits></point>
         <point><value>0.3868093</value><nits>346</nits></point>
+        <point><value>0.3939394</value><nits>362</nits></point>
+        <point><value>0.4367201</value><nits>459</nits></point>
+        <point><value>0.4474153</value><nits>484</nits></point>
         <point><value>0.4545455</value><nits>500</nits></point>
         <point><value>0.4563280</value><nits>510</nits></point>
+        <point><value>0.4634581</value><nits>517</nits></point>
+        <point><value>0.4830660</value><nits>539</nits></point>
         <point><value>1.0</value><nits>1100</nits></point>
     </screenBrightnessMap>
     <screenBrightnessDefault>0.2281640</screenBrightnessDefault>
