@@ -56,7 +56,6 @@
         <item>500</item>
         <item>1000</item>
         <item>2000</item>
-        <item>2999</item>
         <item>3000</item>
         <item>4000</item>
         <item>5000</item>
@@ -81,13 +80,13 @@
          This array should have size one greater than the size of the config_autoBrightnessLevels
          array. The brightness values must be non-negative and non-decreasing. This must be
          overridden in platform specific overlays -->
-    <integer-array name="config_autoBrightnessDisplayValuesNits">
-        <item>13</item>
-        <item>18</item>
-        <item>26</item>
-        <item>32</item>
-        <item>37</item>
-        <item>42</item>
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>6</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>25</item>
+        <item>30</item>
         <item>55</item>
         <item>75</item>
         <item>95</item>
@@ -97,7 +96,6 @@
         <item>134</item>
         <item>157</item>
         <item>220</item>
-        <item>450</item>
         <item>450</item>
         <item>557</item>
         <item>612</item>
@@ -110,6 +108,40 @@
         <item>1000</item>
         <item>1000</item>
         <item>1000</item>
+    </array>
+
+    <!-- Fallback when the composer cannot report the panel port. Android
+         needs both halves of the physical mapping to use the lux curve.
+         BrightnessSynchronizer maps backlight codes 1..255 to 0..1. -->
+    <array name="config_screenBrightnessNits">
+        <item>2</item>
+        <item>6</item>
+        <item>13</item>
+        <item>31</item>
+        <item>73</item>
+        <item>122</item>
+        <item>176</item>
+        <item>234</item>
+        <item>296</item>
+        <item>346</item>
+        <item>500</item>
+        <item>510</item>
+        <item>1100</item>
+    </array>
+    <integer-array name="config_screenBrightnessBacklight">
+        <item>1</item>
+        <item>4</item>
+        <item>8</item>
+        <item>15</item>
+        <item>30</item>
+        <item>44</item>
+        <item>59</item>
+        <item>73</item>
+        <item>88</item>
+        <item>99</item>
+        <item>116</item>
+        <item>117</item>
+        <item>255</item>
     </integer-array>
 
     <!-- Flag indicating whether the we should enable the automatic brightness in Settings.

@@ -1,21 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <displayConfiguration>
+    <name>s6e3had</name>
+    <!-- Sampled from the kernel's unbound3_a3_s0_lum_tbl. The Exynos
+         composer scales [0, 1] to panel steps [0, 561]. Step 255 is
+         the last normal step and step 256 starts sunlight mode. -->
     <screenBrightnessMap interpolation="linear">
-        <point>
-            <value>0.0</value>
-            <nits>2.0</nits>
-        </point>
-        <point>
-            <value>0.55</value>
-            <nits>500.0</nits>
-        </point>
-        <point>
-            <value>1.0</value>
-            <nits>900.0</nits>
-        </point>
+        <point><value>0.0</value><nits>2</nits></point>
+        <point><value>0.0124777</value><nits>6</nits></point>
+        <point><value>0.0267380</value><nits>13</nits></point>
+        <point><value>0.0570410</value><nits>31</nits></point>
+        <point><value>0.1140820</value><nits>73</nits></point>
+        <point><value>0.1711230</value><nits>122</nits></point>
+        <point><value>0.2281640</value><nits>176</nits></point>
+        <point><value>0.2852050</value><nits>234</nits></point>
+        <point><value>0.3422460</value><nits>296</nits></point>
+        <point><value>0.3868093</value><nits>346</nits></point>
+        <point><value>0.4545455</value><nits>500</nits></point>
+        <point><value>0.4563280</value><nits>510</nits></point>
+        <point><value>1.0</value><nits>1100</nits></point>
     </screenBrightnessMap>
+    <screenBrightnessDefault>0.2281640</screenBrightnessDefault>
     <highBrightnessMode enabled="true">
-        <transitionPoint>0.55</transitionPoint>
+        <transitionPoint>0.4545455</transitionPoint>
         <minimumHdrPercentOfScreen>0.1</minimumHdrPercentOfScreen>
         <minimumLux>8700</minimumLux>
         <timing>

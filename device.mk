@@ -23,13 +23,10 @@ PRODUCT_COPY_FILES += \
 P3S_CAMERA_EXTRA_IDS := 50,52
 $(call soong_config_set,samsungCameraVars,extra_ids,$(P3S_CAMERA_EXTRA_IDS))
 
-# Display
-# Stock p3s firmware ships no displayconfig at all, so there is no panel ID to
-# copy. Use the "default" fallback name, which DisplayDeviceConfig applies to
-# any display regardless of its physical ID.
-# TODO(p3s): retune the brightness map for the s6e3had panel (peak nits).
+# The Exynos framebuffer composer reports 0x80 | (1 << 0) for the built-in
+# panel. Android 17 only copies density overrides from displayconfig/default.xml.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/default.xml
+    $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_129.xml
 
 # Recovery/vendor_boot firmware
 # y792 = touchscreen, w9020 = S Pen digitizer, vl53l5 = laser AF
