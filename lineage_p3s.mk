@@ -19,3 +19,9 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 # Define PDA property for camera
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.build.PDA=G998BXXSJHZC2
+
+# Keep the vendor identity and Keymaster result intact by default. Existing
+# explicit settings are read by Evolution's framework before these defaults.
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.evolution.spoof.pif=false \
+    ro.evolution.spoof.trickystore=false
