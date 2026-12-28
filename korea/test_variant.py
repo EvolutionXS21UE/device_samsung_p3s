@@ -81,6 +81,20 @@ class KoreanProductTest(unittest.TestCase):
                 self.stage()
         self.assertFalse(self.dest.exists())
 
+    def test_nfc_is_an_input_to_the_common_installer(self):
+        self.stage()
+        bp = (self.dest / "Android.bp").read_text()
+        self.assertIn("filegroup {", bp)
+        self.assertIn('name: "sn100u_fw_p3sks"', bp)
+        self.assertIn(f'srcs: ["{prepare.NFC}"]', bp)
+        self.assertNotIn("cc_prebuilt_library_shared", bp)
+        self.assertNotIn(prepare.NFC, (self.dest / "variant.mk").read_text())
+        device = prepare.HERE.parent
+        self.assertNotIn("libsn100u_fw_p3sks", (device / "lineage_p3sks.mk").read_text())
+        board = (device / "BoardConfig.mk").read_text()
+        korean = board.split("ifeq ($(TARGET_PRODUCT),lineage_p3sks)", 1)[1].split("endif", 1)[0]
+        self.assertIn("$(call soong_config_set,universal2100,sn100u_firmware,p3sks)", korean)
+
     def test_wrong_ap(self):
         self.ap = self.top / "AP_G998BXXSJHZC2_test.tar.md5"
         with self.assertRaisesRegex(ValueError, "Expected an AP_"):

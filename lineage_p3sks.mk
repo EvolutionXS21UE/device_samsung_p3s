@@ -22,5 +22,3 @@ PRODUCT_SYSTEM_PROPERTIES += ro.build.PDA=G998NKSSCHZA9
 # init.baseband.rc configures the modem and selects ss. The Samsung
 # secril_config_svc init trigger mirrors this into ro.telephony.sim_slots.count.
 PRODUCT_VENDOR_PROPERTIES += ro.vendor.multisim.simslotcount=1
-PRODUCT_SOONG_NAMESPACES += vendor/samsung/p3sks
-PRODUCT_PACKAGES += libsn100u_fw_p3sks

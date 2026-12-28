@@ -28,6 +28,8 @@ m evolution recoveryimage
 
 The helper stages private inputs in `vendor/samsung/p3sks`. Keep that directory local. Move it aside and run preparation again after changing firmware, proprietary file lists or OTA hooks. The generated OTA module includes the common partition handling and the Korean assertions.
 
+The common device tree owns the single `vendor/lib64/libsn100u_fw.so` install rule. The Korean product selects the staged firmware through a Soong filegroup. Sync the device and vendor trees together. For an older staging directory with the same firmware, update the generated `vendor/samsung/p3sks/Android.bp` from `device/samsung/p3s/korea/Android.bp.in` after checking for local edits.
+
 ## Before distributing a build
 
 1. Review the final OTA script for both checks before any writes. Verify the stock DTBO entries apply to the built base DTB and the phone’s board revision. Test the Korean recovery and confirm both boot properties there.
