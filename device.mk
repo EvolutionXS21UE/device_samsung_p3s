@@ -12,7 +12,7 @@ $(call inherit-product, vendor/samsung/p3s/p3s-vendor.mk)
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
-# Audio (stock G998BXXSJHZC2)
+# Audio (G998BXXSJHZC2 with one extra receiver gain step on voice calls)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/audio_board_info.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_board_info.xml \
     $(LOCAL_PATH)/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
