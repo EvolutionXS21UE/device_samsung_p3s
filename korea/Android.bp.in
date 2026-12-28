@@ -1,17 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 soong_namespace {
-    imports: ["vendor/samsung/universal2100-common"],
 }
 
-cc_prebuilt_library_shared {
-    name: "libsn100u_fw_p3sks",
-    stem: "libsn100u_fw",
-    overrides: ["libsn100u_fw"],
+// The common prebuilt selects this input only for lineage_p3sks.
+filegroup {
+    name: "sn100u_fw_p3sks",
     srcs: ["firmware/nfc/libsn100u_fw.so"],
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    soc_specific: true,
 }

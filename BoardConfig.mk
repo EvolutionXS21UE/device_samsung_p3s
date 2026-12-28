@@ -28,6 +28,7 @@ include device/samsung/universal2100-common/BoardConfigCommon.mk
 include vendor/samsung/p3s/BoardConfigVendor.mk
 
 ifeq ($(TARGET_PRODUCT),lineage_p3sks)
+$(call soong_config_set,universal2100,sn100u_firmware,p3sks)
 # Keep the Exynos 2100 base DTB. Use the matching AP overlays instead of
 # generating a DTBO image from p3s_eur_openx_* for the Korean product.
 BOARD_KERNEL_SEPARATED_DTBO := false
