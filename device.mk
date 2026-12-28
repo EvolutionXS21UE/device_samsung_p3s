@@ -30,6 +30,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_0.xml \
     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_129.xml
 
+# Both p3s variants ship the default and StrongBox Keymaster 4.0 services.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/p3s-keystore.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/p3s-keystore.xml
+
 # Recovery/vendor_boot firmware
 # y792 = touchscreen, w9020 = S Pen digitizer, vl53l5 = laser AF
 PRODUCT_COPY_FILES += \
