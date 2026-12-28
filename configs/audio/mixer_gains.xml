@@ -246,7 +246,7 @@
     </path>
 
     <path name="gain-communication-handset">
-        <ctl name="Left AMP PCM Gain" value="3" />
+        <ctl name="Left AMP PCM Gain" value="4" />
         <ctl name="Left Digital PCM Volume" value="817" />
     </path>
 
@@ -308,7 +308,7 @@
     </path>
 
     <path name="gain-samsung_voip_fmc-handset">
-        <ctl name="Left AMP PCM Gain" value="3" />
+        <ctl name="Left AMP PCM Gain" value="4" />
         <ctl name="Left Digital PCM Volume" value="817" />
     </path>
 
@@ -346,7 +346,7 @@
     </path>
 
     <path name="gain-voip-handset">
-        <ctl name="Left AMP PCM Gain" value="3" />
+        <ctl name="Left AMP PCM Gain" value="4" />
         <ctl name="Left Digital PCM Volume" value="817" />
     </path>
 
@@ -384,7 +384,7 @@
     </path>
 
     <path name="gain-wificall_nb-handset">
-        <ctl name="Left AMP PCM Gain" value="3" />
+        <ctl name="Left AMP PCM Gain" value="4" />
         <ctl name="Left Digital PCM Volume" value="817" />
     </path>
 
@@ -422,7 +422,7 @@
     </path>
 
     <path name="gain-wificall_wb-handset">
-        <ctl name="Left AMP PCM Gain" value="3" />
+        <ctl name="Left AMP PCM Gain" value="4" />
         <ctl name="Left Digital PCM Volume" value="817" />
     </path>
 
@@ -460,7 +460,7 @@
     </path>
 
     <path name="gain-wificall_evs-handset">
-        <ctl name="Left AMP PCM Gain" value="3" />
+        <ctl name="Left AMP PCM Gain" value="4" />
         <ctl name="Left Digital PCM Volume" value="817" />
     </path>
 
@@ -536,7 +536,7 @@
     </path>
 
     <path name="gain-incall_nb-handset">
-        <ctl name="Left AMP PCM Gain" value="3" />
+        <ctl name="Left AMP PCM Gain" value="4" />
         <ctl name="Left Digital PCM Volume" value="817" />
     </path>
 
@@ -577,7 +577,7 @@
     </path>
 
     <path name="gain-incall_wb-handset">
-        <ctl name="Left AMP PCM Gain" value="3" />
+        <ctl name="Left AMP PCM Gain" value="4" />
         <ctl name="Left Digital PCM Volume" value="817" />
     </path>
 
@@ -618,7 +618,7 @@
     </path>
 
     <path name="gain-volte_cp_nb-handset">
-        <ctl name="Left AMP PCM Gain" value="3" />
+        <ctl name="Left AMP PCM Gain" value="4" />
         <ctl name="Left Digital PCM Volume" value="817" />
     </path>
 
@@ -659,7 +659,7 @@
     </path>
 
     <path name="gain-volte_cp_wb-handset">
-        <ctl name="Left AMP PCM Gain" value="3" />
+        <ctl name="Left AMP PCM Gain" value="4" />
         <ctl name="Left Digital PCM Volume" value="817" />
     </path>
 
@@ -700,7 +700,7 @@
     </path>
 
     <path name="gain-volte_cp_evs-handset">
-        <ctl name="Left AMP PCM Gain" value="3" />
+        <ctl name="Left AMP PCM Gain" value="4" />
         <ctl name="Left Digital PCM Volume" value="817" />
     </path>
 

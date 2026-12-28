@@ -1,5 +1,8 @@
 ## vendor prop for p3s (S21 Ultra)
 
+## Keep AudioService and the Samsung voice HAL on the same call volume scale.
+ro.config.vc_call_vol_steps=8
+
 ## Fingerprint (Qualcomm QBT2608 ultrasonic UDFPS)
 ro.vendor.fingerprint.force_calibrate=true
 ro.vendor.fingerprint.sensor_location=720|2420|150
