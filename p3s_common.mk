@@ -18,7 +18,6 @@ $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 EVO_BUILD_TYPE := Unofficial
 WITH_GMS := true
 TARGET_ENABLE_BLUR := true
-SURFACE_FLINGER_BOOST := true
 
 # Display: WQHD+ (1440x3200) + 120 Hz adaptive panel
 TARGET_SCREEN_WIDTH := 1440
