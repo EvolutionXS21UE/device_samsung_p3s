@@ -31,9 +31,3 @@ PRODUCT_BRAND := samsung
 PRODUCT_MANUFACTURER := samsung
 
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
-
-# Preserve the vendor identity and Keymaster result on both models.
-# Evolution reads explicit user settings before these defaults.
-PRODUCT_SYSTEM_PROPERTIES += \
-    ro.evolution.spoof.pif=false \
-    ro.evolution.spoof.trickystore=false
